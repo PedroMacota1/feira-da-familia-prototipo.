@@ -1,0 +1,174 @@
+/* Feira da Família – protótipo 2ª IA
+   Cores revisadas para contraste mínimo 4,5:1 (WCAG AA) – apont. 16 */
+:root{
+  --fundo:#fbf5ec; --fundo2:#f3e8d6; --cartao:#fffdf8;
+  --texto:#2b2620; --texto2:#4f463c;          /* 4f463c sobre fbf5ec = 8,9:1 */
+  --verde:#2f4a2b; --verde2:#3d5e37;
+  --tijolo:#9a3f16;                            /* branco sobre 9a3f16 = 6,6:1 */
+  --linha:#e3d6c2; --raio:18px;
+  --sombra:0 6px 24px rgba(60,40,20,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--fundo);color:var(--texto);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--tijolo)}
+h1,h2,h3{color:var(--verde);line-height:1.15;margin:.2em 0 .4em;letter-spacing:-.01em}
+h1{font-size:clamp(2rem,6vw,3.4rem)}
+h2{font-size:clamp(1.5rem,4vw,2.2rem)}
+h3{font-size:1.1rem}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pular{position:absolute;left:-999px;top:8px;background:var(--verde);color:#fff;padding:10px 14px;border-radius:8px;z-index:50}
+.pular:focus{left:8px}
+:focus-visible{outline:3px solid #b45309;outline-offset:2px}
+.ico{width:1.1em;height:1.1em;vertical-align:-.18em;fill:currentColor;flex:none}
+
+/* topo */
+.topo{position:sticky;top:0;z-index:20;padding:10px 16px;background:rgba(251,245,236,.95);border-bottom:1px solid var(--linha)}
+.topo-in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:16px}
+.marca{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--verde);text-decoration:none;font-size:1.05rem}
+.logo{width:30px;height:30px}
+.menu{margin-left:auto;display:flex;align-items:center;gap:18px}
+.menu a{color:var(--texto2);text-decoration:none;font-weight:600;padding:8px 2px}
+.menu a:hover{color:var(--verde)}
+.menu-btn{display:none;margin-left:auto;background:var(--fundo2);border:0;border-radius:50%;width:44px;height:44px;color:var(--verde);cursor:pointer}
+@media (max-width:860px){
+  .menu-btn{display:grid;place-items:center}
+  .menu{display:none;position:absolute;left:12px;right:12px;top:64px;flex-direction:column;align-items:stretch;gap:0;background:var(--cartao);border-radius:var(--raio);box-shadow:var(--sombra);padding:8px}
+  .menu.aberto{display:flex}
+  .menu a{padding:12px 14px}
+}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer;font-size:1rem}
+.btn-pri{background:var(--tijolo);color:#fff}
+.btn-pri:hover{background:#7f3311}
+.btn-sec{background:transparent;border-color:var(--verde);color:var(--verde)}
+.btn-peq{min-height:40px;padding:8px 16px;color:#fff!important}
+.acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+
+/* seções */
+main{display:block}
+.secao{max-width:1120px;margin:0 auto;padding:56px 16px}
+.sobre-tit{text-transform:uppercase;letter-spacing:.12em;font-size:.8rem;font-weight:800;color:var(--tijolo);margin:0}
+.lead{font-size:1.1rem;color:var(--texto2);max-width:46ch}
+.cab{display:flex;flex-wrap:wrap;align-items:end;gap:8px 24px;margin-bottom:24px}
+.cab h2{flex:1 1 320px;margin-bottom:0}
+.cab .sobre-tit{flex-basis:100%}
+.cab>p:not(.sobre-tit){flex-basis:100%;color:var(--texto2);margin:0}
+
+/* hero */
+.hero{max-width:1120px;margin:0 auto;padding:32px 16px 24px;display:grid;gap:28px;align-items:center}
+@media (min-width:1000px){.hero{grid-template-columns:1fr 560px;padding-top:56px}}
+.hero-img img{border-radius:28px;aspect-ratio:4/3;object-fit:cover;width:100%;box-shadow:var(--sombra)}
+
+/* atalhos */
+.atalhos{list-style:none;padding:0;margin:0;display:grid;grid-auto-flow:column;grid-auto-columns:150px;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+@media (min-width:860px){.atalhos{grid-auto-flow:row;grid-template-columns:repeat(5,1fr)}}
+.atalho{position:relative;display:block;border-radius:var(--raio);overflow:hidden;scroll-snap-align:start;text-decoration:none}
+.atalho-foto{aspect-ratio:3/4;object-fit:cover;width:100%}
+.atalho-rot{position:absolute;left:8px;right:8px;bottom:8px;background:var(--cartao);border-radius:12px;padding:8px 10px;color:var(--texto);display:flex;flex-direction:column;line-height:1.25}
+.atalho-rot span{font-size:.85rem;color:var(--texto2)}
+
+/* sobre */
+.sobre{display:grid;gap:32px;align-items:center}
+@media (min-width:860px){.sobre{grid-template-columns:420px 1fr}}
+.sobre-foto{border-radius:28px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.numeros{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:24px}
+.numeros li{border-left:3px solid var(--tijolo);padding-left:12px;color:var(--texto2)}
+.numeros strong{display:block;font-size:1.8rem;color:var(--tijolo)}
+
+/* cards */
+.cards{list-style:none;padding:0;margin:0;display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.card-link{position:relative;display:flex;flex-direction:column;height:100%;background:var(--cartao);border:1px solid var(--linha);border-radius:var(--raio);padding:10px 10px 16px;text-decoration:none;color:var(--texto)}
+.card-link:hover{box-shadow:var(--sombra)}
+.card-foto{width:100%;aspect-ratio:7/6;object-fit:cover;border-radius:14px 14px 80px 80px}
+.card-sem-foto{display:grid;place-items:center;background:#dfe6d3;color:var(--verde)}
+.card-sem-foto .ico{width:48px;height:48px}
+.card-cod{position:absolute;right:20px;top:18px;background:#fff;border-radius:999px;padding:2px 10px;font-weight:800;font-size:.8rem;color:var(--verde)}
+.tag{align-self:flex-start;display:inline-block;margin:12px 4px 2px;background:#e3ead9;color:var(--verde);font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;border-radius:999px;padding:3px 10px}
+.card-tit{margin:6px 4px 2px}
+.card-resp{margin:0 4px;font-size:.9rem;color:var(--texto2);font-weight:600}
+.card-desc{margin:6px 4px 10px;color:var(--texto2);font-size:.95rem;flex:1}
+.card-mais{margin:0 4px;font-weight:800;color:var(--tijolo);display:flex;align-items:center;gap:6px}
+
+/* busca / filtros */
+.busca-box{background:var(--cartao);border:1px solid var(--linha);border-radius:var(--raio);padding:18px;margin:24px 0}
+.busca-box label{font-weight:800;display:block;margin-bottom:8px}
+.busca-box input{width:100%;max-width:520px;min-height:48px;border:2px solid var(--linha);border-radius:999px;padding:10px 18px;font:inherit;background:#fff;color:var(--texto)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.chip{min-height:40px;border:2px solid var(--linha);background:#fff;border-radius:999px;padding:6px 14px;font:inherit;font-weight:700;color:var(--texto2);cursor:pointer}
+.chip span{background:var(--fundo2);border-radius:999px;padding:0 8px;margin-left:4px;font-size:.85rem}
+.chip[aria-pressed="true"]{background:var(--verde);border-color:var(--verde);color:#fff}
+.chip[aria-pressed="true"] span{background:#4b6a45;color:#fff}
+.contador{margin:8px 0 0;color:var(--texto2);font-weight:600}
+.vazio{background:var(--cartao);border:1px dashed var(--texto2);border-radius:var(--raio);padding:24px;text-align:center}
+
+/* mapa das barracas – cabe na tela do celular (apont. 19) */
+.mapa{background:var(--fundo2);border-radius:28px;padding:18px 12px;margin-top:18px}
+.entrada{display:flex;align-items:center;gap:6px;font-weight:800;color:var(--verde);margin:0 0 10px}
+.mapa-grade{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 8px}
+.corredor{grid-column:1/-1;border-top:2px dashed #b9a585;text-align:center;font-size:.8rem;color:var(--texto2);padding-top:2px}
+.barraca{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:76px;padding:6px 2px;border-radius:14px;text-decoration:none;color:var(--texto);background:var(--cartao);border:2px solid transparent;text-align:center}
+.barraca:hover{border-color:var(--verde)}
+.bar-ico{width:34px;height:30px}
+.bar-cod{font-weight:800;font-size:.85rem;color:var(--verde)}
+.bar-nome{font-size:.75rem;line-height:1.2;color:var(--texto2);overflow-wrap:anywhere}
+@media (max-width:520px){.bar-nome{display:none}.barraca{min-height:64px}}
+.barraca.apagada{opacity:.3}
+.cat-alimentacao .bar-ico{color:#2f6b2a}.cat-bebidas .bar-ico{color:#a16207}.cat-doces .bar-ico{color:#c2410c}
+.cat-produtos-locais .bar-ico{color:#7c4a1e}.cat-brinquedos .bar-ico{color:#6d28d9}
+
+/* como chegar */
+.chegar{display:grid;gap:28px;align-items:center}
+@media (min-width:860px){.chegar{grid-template-columns:1fr 1fr}}
+.info{margin:16px 0 22px;display:grid;gap:14px}
+.info dt{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;font-weight:800;color:var(--tijolo);display:flex;gap:6px;align-items:center}
+.info dd{margin:2px 0 0;font-weight:600}
+.ref{font-weight:400;color:var(--texto2)}
+.mapa-estatico{background:#e7ddc9;border-radius:28px;aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden}
+.mapa-ilu{width:100%;height:100%}
+
+/* participe */
+.participe{position:relative}
+.faixa{width:100%;aspect-ratio:3/1;object-fit:cover;border-radius:28px;min-height:220px}
+.faixa-txt{background:var(--cartao);border-radius:var(--raio);padding:22px;margin:-60px 16px 0;position:relative;box-shadow:var(--sombra)}
+@media (min-width:860px){.faixa-txt{max-width:560px;margin:-120px 0 0 32px}}
+
+/* perfil */
+.perfil-topo{display:grid;gap:24px;align-items:start;margin:12px 0 28px}
+@media (min-width:800px){.perfil-topo{grid-template-columns:360px 1fr}}
+.perfil-foto{width:100%;aspect-ratio:7/6;object-fit:cover;border-radius:28px}
+.selos{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.selos li{background:var(--cartao);border:1px solid var(--linha);border-radius:999px;padding:6px 12px;font-weight:600;display:flex;gap:6px;align-items:center}
+.cardapio{list-style:none;padding:0;margin:0 0 20px;background:var(--cartao);border:1px solid var(--linha);border-radius:var(--raio)}
+.cardapio li{display:flex;justify-content:space-between;gap:16px;padding:12px 16px;border-bottom:1px solid var(--linha)}
+.cardapio li:last-child{border-bottom:0}
+.preco{font-weight:800;color:var(--verde);white-space:nowrap}
+.qtd{font-size:.9rem;color:var(--texto2);font-weight:600}
+.aviso{background:#fff7e6;border:1px solid #e8c98f;border-radius:var(--raio);padding:4px 18px;margin-bottom:20px}
+.voltar{display:inline-flex;align-items:center;gap:6px;font-weight:700;text-decoration:none;min-height:44px}
+
+/* 404 */
+.erro{text-align:center;max-width:640px}
+.erro .acoes{justify-content:center}
+.erro-cod{font-size:5rem;font-weight:900;color:var(--tijolo);margin:0;line-height:1}
+
+/* rodapé – espaço extra para o botão flutuante não cobrir conteúdo (apont. 19) */
+.rodape{background:var(--verde);color:#f4efe6;padding:40px 16px 96px;margin-top:40px}
+.rodape a{color:#fff}
+.rodape-in{max-width:1120px;margin:0 auto;display:grid;gap:24px}
+@media (min-width:860px){.rodape-in{grid-template-columns:2fr 1fr 1fr}}
+.marca-rod{font-weight:800;font-size:1.1rem;display:flex;gap:8px;align-items:center}
+.rod-tit{color:#fff;font-size:.85rem;text-transform:uppercase;letter-spacing:.1em}
+.copy{max-width:1120px;margin:24px auto 0;font-size:.9rem;color:#e7e0d3}
+.wa-flutuante{position:fixed;right:16px;bottom:16px;width:56px;height:56px;border-radius:50%;background:#1b7a3a;color:#fff;display:grid;place-items:center;box-shadow:var(--sombra);z-index:30}
+.wa-flutuante .ico{width:28px;height:28px}
+main{padding-bottom:24px}
+
+/* por que vir */
+.motivos{list-style:none;padding:0;margin:0;display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.motivos li{background:var(--cartao);border:1px solid var(--linha);border-radius:var(--raio);padding:10px 10px 16px}
+.motivos img{border-radius:14px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.motivos h3{margin:12px 4px 4px}.motivos p{margin:0 4px;color:var(--texto2)}
